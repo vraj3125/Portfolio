@@ -1,0 +1,86 @@
+/* ═══════════════════════════════════════════════════════════
+   DESIGN SYSTEM — Variables & Tokens
+   Elegant Dark Theme · Personal Portfolio
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-primary: #09090B;
+  --bg-secondary: #0F0F13;
+  --bg-tertiary: #16161D;
+  --bg-card: rgba(22, 22, 29, 0.5);
+  --bg-glass: rgba(22, 22, 29, 0.4);
+  --bg-glass-hover: rgba(30, 30, 40, 0.55);
+
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-tertiary: #71717A;
+  --text-muted: #52525B;
+
+  --accent-purple: #7C5CFF;
+  --accent-purple-light: #9B7FFF;
+  --accent-blue: #4EA8FF;
+  --accent-cyan: #00D9FF;
+
+  --border-color: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(124, 92, 255, 0.2);
+
+  --gradient-accent: linear-gradient(135deg, #7C5CFF 0%, #4EA8FF 50%, #00D9FF 100%);
+  --gradient-subtle: linear-gradient(135deg, rgba(124,92,255,0.08), rgba(0,217,255,0.04));
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 30px rgba(124,92,255,0.15);
+
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --fs-display: clamp(2.5rem, 5vw, 4.5rem);
+  --fs-h1: clamp(2rem, 3.5vw, 3rem);
+  --fs-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --fs-h4: 1.125rem;
+  --fs-body: 1rem;
+  --fs-body-lg: 1.125rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.75rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.15;
+  --lh-normal: 1.6;
+  --lh-relaxed: 1.8;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+
+  --z-sticky: 200;
+  --z-overlay: 300;
+
+  --container-max: 1100px;
+  --navbar-height: 72px;
+}

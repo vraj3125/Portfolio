@@ -1,0 +1,385 @@
+/* ═══════════════════════════════════════════════════════════
+   SECTIONS — Layout for each page section
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--navbar-height);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: var(--space-16);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__greeting {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.hero__name {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-3);
+  line-height: 1.1;
+}
+
+.hero__role {
+  font-size: var(--fs-body-lg);
+  color: var(--accent-purple-light);
+  font-weight: var(--fw-medium);
+  margin-bottom: var(--space-2);
+}
+
+.hero__university {
+  font-size: var(--fs-small);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-6);
+}
+
+.hero__desc {
+  font-size: var(--fs-body);
+  color: var(--text-tertiary);
+  max-width: 520px;
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--space-8);
+}
+
+.hero__buttons {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Hero info card */
+.hero__info-card-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__info-card {
+  width: 100%;
+  max-width: 340px;
+  position: relative;
+  z-index: 2;
+  padding: var(--space-8);
+}
+
+.info-card__title {
+  font-size: var(--fs-xs);
+  color: var(--accent-purple);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-3);
+  font-weight: var(--fw-bold);
+}
+
+.info-card__text {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+}
+
+.info-card__divider {
+  border: 0;
+  height: 1px;
+  background: var(--border-color);
+  margin: var(--space-5) 0;
+}
+
+.info-card__highlight {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.hero__photo-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.hero__photo-glow--1 {
+  background: var(--accent-purple);
+  top: -40px;
+  left: -40px;
+}
+
+.hero__photo-glow--2 {
+  background: var(--accent-cyan);
+  bottom: -40px;
+  right: -40px;
+}
+
+/* ── About / Story ── */
+.story__content {
+  max-width: 680px;
+}
+
+.story__text {
+  font-size: var(--fs-body-lg);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--space-6);
+}
+
+.story__timeline {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  margin-top: var(--space-8);
+}
+
+.story__year-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  flex: 1;
+  min-width: 200px;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.story__year-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.story__year {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-1);
+}
+
+.story__year-text {
+  font-size: var(--fs-small);
+  color: var(--text-tertiary);
+}
+
+.story__year-sub {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Career Profile ── */
+.career-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10);
+  max-width: 600px;
+  transition: all var(--duration-normal) var(--ease-out);
+  cursor: pointer;
+}
+
+.career-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.career-card__title {
+  font-size: var(--fs-h3);
+  margin-bottom: var(--space-3);
+}
+
+.career-card__desc {
+  font-size: var(--fs-body);
+  color: var(--text-tertiary);
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+.career-card__arrow {
+  color: var(--accent-purple);
+  font-size: var(--fs-body-lg);
+  transition: transform var(--duration-normal);
+}
+
+.career-card:hover .career-card__arrow {
+  transform: translateX(6px);
+}
+
+/* ── Skills ── */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+
+/* ── Projects ── */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+}
+
+/* ── Experience ── */
+.experience__container {
+  max-width: 660px;
+}
+
+/* ── Beyond ── */
+.beyond__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+/* ── Values ── */
+.values__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.values__extra {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+}
+
+/* ── Achievements ── */
+.achievements__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-6);
+}
+
+.achievement-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  text-align: center;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.achievement-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+}
+
+.achievement-card__icon { font-size: 2.5rem; margin-bottom: var(--space-3); }
+.achievement-card__title { font-size: var(--fs-h4); font-weight: var(--fw-bold); margin-bottom: var(--space-1); }
+.achievement-card__desc { font-size: var(--fs-small); color: var(--text-tertiary); }
+
+/* ── Profiles ── */
+.profiles__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+}
+
+/* ── Contact ── */
+.contact { text-align: center; }
+.contact__heading { font-size: var(--fs-h2); margin-bottom: var(--space-4); }
+.contact__text {
+  font-size: var(--fs-body-lg);
+  color: var(--text-tertiary);
+  max-width: 580px;
+  margin: 0 auto var(--space-8);
+  line-height: var(--lh-relaxed);
+}
+
+.contact__github {
+  margin-top: var(--space-16);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border-color);
+}
+
+.contact__github-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.contact__github-icon {
+  width: 44px; height: 44px;
+  flex-shrink: 0;
+}
+
+.contact__github-text {
+  font-size: var(--fs-small);
+  color: var(--text-tertiary);
+  text-align: left;
+  line-height: var(--lh-relaxed);
+}
+
+.contact__github-text a {
+  color: var(--accent-purple-light);
+  font-weight: var(--fw-medium);
+  transition: color 150ms;
+}
+.contact__github-text a:hover { color: var(--text-primary); }
+
+/* ── Footer ── */
+.footer {
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--border-color);
+}
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer__copy {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.footer__links {
+  display: flex;
+  gap: var(--space-4);
+}
+.footer__links a {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  transition: color 150ms;
+}
+.footer__links a:hover { color: var(--text-secondary); }

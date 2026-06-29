@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vrajprajapati.dev</title>
+  <meta name="description" content="Portfolio of Vraj Prajapati — Generative AI Engineer specializing in LLMs, RAG, Agentic AI, LangGraph, FastAPI, and production-ready MLOps pipelines." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loader" id="loader">
+    <div class="loader__bar">
+      <div class="loader__bar-inner"></div>
+    </div>
+  </div>
+
+  <!-- Mouse Glow -->
+  <div class="mouse-glow" id="mouseGlow"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Contact Modal -->
+  <div class="contact-modal" id="contactModal">
+    <div class="contact-modal__inner">
+      <div class="contact-modal__close" id="closeModal">&times;</div>
+      <h3 style="font-family: var(--font-heading); font-size: var(--fs-h3); margin-bottom: var(--space-4);">Let's Connect</h3>
+      <p style="color: var(--text-tertiary); font-size: var(--fs-small); margin-bottom: var(--space-6);">I'd love to hear from you. Feel free to reach out via email or connect with me on LinkedIn.</p>
+      <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <a href="mailto:vvprajapati3101@gmail.com" class="btn btn-primary" style="width: 100%;">Email Me</a>
+        <a href="https://linkedin.com/in/vraj31" target="_blank" class="btn btn-secondary" style="width: 100%;">LinkedIn Profile</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo">VP</a>
+      <div class="navbar__menu" id="navMenu">
+        <a href="#home" class="navbar__link active">Home</a>
+        <a href="#about" class="navbar__link">About</a>
+        <a href="#skills" class="navbar__link">Skills</a>
+        <a href="#projects" class="navbar__link">Projects</a>
+        <a href="#experience" class="navbar__link">Experience</a>
+        <a href="#beyond" class="navbar__link">Beyond Tech</a>
+        <a href="#achievements" class="navbar__link">Achievements</a>
+        <a href="#profiles" class="navbar__link">Profiles</a>
+        <a href="#contact" class="navbar__link">Contact</a>
+      </div>
+      <a href="resume.html" class="btn btn-primary navbar__cta">Resume</a>
+      <div class="navbar__toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#beyond">Beyond Tech</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#profiles">Profiles</a>
+    <a href="#contact">Contact</a>
+    <a href="resume.html" class="btn btn-primary" style="margin-top:1rem;">Resume</a>
+  </div>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="home">
+    <div class="hero__bg">
+      <img src="assets/hero-bg.png" alt="Abstract gradient background" />
+    </div>
+    <div class="container">
+      <div class="hero__inner">
+        <div class="hero__content reveal">
+          <p class="hero__greeting">Hi, I'm</p>
+          <h1 class="hero__name">Vraj Prajapati</h1>
+          <h2 class="hero__role" style="font-size: var(--fs-h3); margin-bottom: var(--space-4); line-height: 1.3;">Building practical AI solutions.<br>Learning every day.</h2>
+          <p class="hero__desc">
+            Driven by curiosity and inspired by real-world challenges, I enjoy designing intelligent software and continuously expanding my skills through projects and innovation.
+            <br><br>
+            Currently seeking internship and full-time opportunities where I can contribute, embrace new challenges, and grow alongside passionate teams.
+          </p>
+          <div class="hero__buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Work</a>
+            <a href="resume.html" class="btn btn-secondary">View Resume</a>
+          </div>
+        </div>
+        <div class="hero__info-card-wrap reveal reveal-d2">
+          <div class="hero__photo-glow hero__photo-glow--1"></div>
+          <div class="hero__photo-glow hero__photo-glow--2"></div>
+          <div class="glass-card hero__info-card">
+            <h4 class="info-card__title">Current Focus</h4>
+            <p class="info-card__text">Artificial Intelligence<br>Machine Learning<br>Software Engineering</p>
+            
+            <hr class="info-card__divider">
+            
+            <h4 class="info-card__title">Building</h4>
+            <p class="info-card__text">Real-world AI Applications<br>Backend Systems<br>Scalable Software</p>
+            
+            <hr class="info-card__divider">
+            
+            <p class="info-card__highlight">Always Learning.<br>Always Improving.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ABOUT ═══════════ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__label">My Journey</span>
+        <h2 class="section__title">The Story So Far</h2>
+      </div>
+      <div class="story__content reveal reveal-d1">
+        <div style="margin-top: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6);">
+          <div>
+            <h3 style="font-size: var(--fs-h4); font-weight: var(--fw-bold); margin-bottom: 4px;">Institute of Technology Nirma University</h3>
+            <p style="color: var(--text-secondary); font-size: var(--fs-body); margin-bottom: 2px;">M.Tech in Computer Science and Engineering (2025 to 2027)</p>
+            <p style="color: var(--text-tertiary); font-size: var(--fs-small); font-style: italic;">Currently pursuing my M.Tech</p>
+          </div>
+          <div>
+            <h3 style="font-size: var(--fs-h4); font-weight: var(--fw-bold); margin-bottom: 4px;">Birla Vishvakarma Mahavidyalaya Engineering College</h3>
+            <p style="color: var(--text-secondary); font-size: var(--fs-body);">B.Tech in Computer Engineering (2021 to 2025)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="career-card reveal reveal-d2" style="margin-top: var(--space-12);" onclick="document.getElementById('experience').scrollIntoView({behavior: 'smooth'})">
+        <h3 class="career-card__title">Career Profile</h3>
+        <p class="career-card__desc">Learn more about my education, experience, projects, technical journey, and career aspirations.</p>
+        <div class="career-card__arrow">→ View Detailed Profile</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SKILLS ═══════════ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section__header reveal">
+        <h2 class="section__title">Technical Skills</h2>
+        <p class="section__subtitle" style="margin-top: var(--space-2);">Technologies and tools I work with.</p>
+      </div>
+      <div class="skills__grid" id="skillsGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PROJECTS ═══════════ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section__header reveal">
+        <h2 class="section__title">Projects</h2>
+      </div>
+      <div class="projects__grid" id="projectsGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ EXPERIENCE ═══════════ -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__label">Experience</span>
+        <h2 class="section__title">Professional Experience</h2>
+      </div>
+      <div class="experience__container reveal reveal-d1">
+        <div class="timeline">
+          <!-- Internship 1 -->
+          <div class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content">
+              <div class="timeline__date">Dec 2024 - Apr 2025 · 5 mos</div>
+              <h3 style="font-size:var(--fs-h4); margin:var(--space-2) 0;">Software Development Intern</h3>
+              <p style="color:var(--text-secondary); font-weight:500; margin-bottom:var(--space-3);">Dhavat Infotech Private Limited · Anand, Gujarat, India (On-site)</p>
+              <ul style="font-size:var(--fs-small); color:var(--text-tertiary); line-height: var(--lh-relaxed); margin-bottom: var(--space-4); padding-left: 20px; list-style-type: disc;">
+                <li>Contributed to the development of a Vehicle Services & Maintenance Portal using ASP.NET MVC, C#, Entity Framework, and SQL Server.</li>
+                <li>Developed and enhanced customer, service provider, and admin modules following the MVC architecture pattern.</li>
+                <li>Implemented CRUD operations, database relationships, and data management functionalities.</li>
+                <li>Built responsive user interfaces using Bootstrap, HTML5, CSS3, JavaScript, and jQuery.</li>
+                <li>Worked on vehicle management, service booking, notification, feedback, and service history modules.</li>
+                <li>Participated in debugging, testing, database migrations, and feature enhancements for live client requirements.</li>
+                <li>Collaborated with senior developers to improve application performance, usability, and maintainability.</li>
+              </ul>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span class="project-card__chip">C#</span><span class="project-card__chip">ASP.NET MVC</span><span class="project-card__chip">HTML5</span><span class="project-card__chip">CSS</span><span class="project-card__chip">Entity Framework</span><span class="project-card__chip">SQL Server</span><span class="project-card__chip">Bootstrap</span><span class="project-card__chip">JavaScript</span><span class="project-card__chip">jQuery</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Internship 2 -->
+          <div class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content">
+              <div class="timeline__date">Jun 2024 - Jul 2024 · 2 mos</div>
+              <h3 style="font-size:var(--fs-h4); margin:var(--space-2) 0;">Web Development Intern</h3>
+              <p style="color:var(--text-secondary); font-weight:500; margin-bottom:var(--space-3);">InnoBrain Technologies · Anand, Gujarat, India (On-site)</p>
+              <ul style="font-size:var(--fs-small); color:var(--text-tertiary); line-height: var(--lh-relaxed); margin-bottom: var(--space-4); padding-left: 20px; list-style-type: disc;">
+                <li>Built multiple React.js applications including Weather App, To-Do Manager, and Currency Converter.</li>
+                <li>Integrated third-party REST APIs for dynamic data retrieval and real-time updates.</li>
+                <li>Utilized React Hooks (useState, useEffect) for state and lifecycle management.</li>
+                <li>Developed responsive and reusable UI components following modern frontend practices.</li>
+                <li>Enhanced debugging and application performance through code optimization techniques.</li>
+              </ul>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span class="project-card__chip">React.js</span><span class="project-card__chip">REST APIs</span><span class="project-card__chip">Git</span><span class="project-card__chip">GitHub</span><span class="project-card__chip">Material-UI</span><span class="project-card__chip">React Hooks</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Internship 3 -->
+          <div class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content">
+              <div class="timeline__date">May 2023 · 1 mo</div>
+              <h3 style="font-size:var(--fs-h4); margin:var(--space-2) 0;">Summer Intern</h3>
+              <p style="color:var(--text-secondary); font-weight:500; margin-bottom:var(--space-3);">TechnoGuide Infosoft Pvt. Ltd. · Anand, Gujarat, India (On-site)</p>
+              <ul style="font-size:var(--fs-small); color:var(--text-tertiary); line-height: var(--lh-relaxed); margin-bottom: var(--space-4); padding-left: 20px; list-style-type: disc;">
+                <li>Developed a full-stack E-commerce web application using PHP, MySQL, HTML5, CSS3, JavaScript, and Bootstrap.</li>
+                <li>Designed and implemented user authentication, product catalog management, shopping cart, and order processing functionalities.</li>
+                <li>Built responsive user interfaces using Bootstrap to ensure cross-device compatibility.</li>
+                <li>Designed and managed relational databases using MySQL and PhpMyAdmin.</li>
+                <li>Implemented CRUD operations and backend business logic using PHP.</li>
+                <li>Collaborated on daily development tasks, debugging, testing, and feature enhancements.</li>
+              </ul>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span class="project-card__chip">PHP</span><span class="project-card__chip">MySQL</span><span class="project-card__chip">Bootstrap</span><span class="project-card__chip">PhpMyAdmin</span><span class="project-card__chip">JavaScript</span><span class="project-card__chip">HTML5</span><span class="project-card__chip">CSS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ BEYOND TECHNOLOGY ═══════════ -->
+  <section class="section" id="beyond">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__label">Interests</span>
+        <h2 class="section__title">Beyond Technology</h2>
+        <p class="section__subtitle">A glimpse into my life outside of coding and technology.</p>
+      </div>
+      <div class="beyond__grid" id="beyondGrid" style="margin-bottom: var(--space-8);">
+        <!-- Rendered by JS -->
+      </div>
+      
+      <!-- Volunteering Section -->
+      <div class="reveal reveal-d1">
+        <h3 style="font-family: var(--font-heading); font-size: var(--fs-h3); margin-bottom: var(--space-4);">Volunteering</h3>
+        <div class="beyond-card" style="display: flex; gap: var(--space-6); align-items: flex-start;">
+          <img src="assets/BAPS.jpg" alt="BAPS Logo" style="width: 80px; height: auto;" />
+          <div>
+            <h4 style="font-size: var(--fs-body-lg); font-weight: var(--fw-bold); margin-bottom: var(--space-2);">BAPS Swaminarayan Sanstha</h4>
+            <p style="font-size: var(--fs-small); color: var(--text-tertiary); line-height: var(--lh-relaxed);">
+              Volunteer at BAPS Swaminarayan Sanstha. Learning selfless service, teamwork, responsibility, discipline, and community contribution.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ VALUES ═══════════ -->
+  <section class="section" id="values">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__label">Principles</span>
+        <h2 class="section__title">What I Believe</h2>
+      </div>
+      <div class="values__grid reveal reveal-d1">
+        <div class="value-card">
+          <h3 class="value-card__title text-gradient">Dedication</h3>
+        </div>
+        <div class="value-card">
+          <h3 class="value-card__title text-gradient">Determination</h3>
+        </div>
+        <div class="value-card">
+          <h3 class="value-card__title text-gradient">Discipline</h3>
+        </div>
+      </div>
+      <div class="values__extra reveal reveal-d2">
+        <div class="value-card" style="text-align: left; padding: var(--space-10);">
+          <div style="font-size: var(--fs-xs); color: var(--accent-purple); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-2);">Journey</div>
+          <h3 style="font-family: var(--font-heading); font-size: var(--fs-h2); line-height: 1.2;">From Graphite<br><span style="color: var(--text-tertiary);">to Diamond.</span></h3>
+        </div>
+        <div class="value-card" style="text-align: left; padding: var(--space-10);">
+          <div style="font-size: var(--fs-xs); color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-2);">Faith</div>
+          <p style="font-size: var(--fs-body-lg); color: var(--text-secondary); margin-bottom: var(--space-4); font-style: italic;">"The more you trust God, the more He amazes you."</p>
+          <div style="font-family: var(--font-heading); font-weight: var(--fw-bold);">
+            <span style="color: var(--text-primary);">F.A.I.T.H.</span><br>
+            <span style="font-size: var(--fs-small); color: var(--text-tertiary); font-weight: var(--fw-regular);">Forget About Impossible.<br>Trust Him.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ACHIEVEMENTS ═══════════ -->
+  <section class="section" id="achievements">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__label">Milestones</span>
+        <h2 class="section__title">Achievements</h2>
+      </div>
+      <div class="achievements__grid reveal reveal-d1">
+        <div class="achievement-card">
+          <div class="achievement-card__icon">🎓</div>
+          <h3 class="achievement-card__title text-gradient">GATE 2025 Qualified</h3>
+          <p class="achievement-card__desc">Data Science & Artificial Intelligence</p>
+        </div>
+        <div class="achievement-card" style="display: flex; align-items: center; justify-content: center; min-height: 160px; border-style: dashed;">
+          <p class="achievement-card__desc" style="font-style: italic;">More milestones coming soon...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CODING PROFILES ═══════════ -->
+  <section class="section" id="profiles">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__label">Presence</span>
+        <h2 class="section__title">Coding Profiles</h2>
+      </div>
+      <div class="profiles__grid" id="profilesGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CONTACT ═══════════ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="contact__heading">The Next Opportunity Starts with a Conversation.</h2>
+        <p class="contact__text">
+          I'm currently seeking internship and full-time opportunities where I can contribute to meaningful projects, collaborate with passionate teams, and continue growing as a software engineer.
+          <br><br>
+          If you believe my skills, curiosity, and dedication align with your team, I'd love to connect.
+        </p>
+        <button class="btn btn-primary" id="openModalBtn" style="padding: 16px 36px; font-size: var(--fs-body);">Let's Connect</button>
+      </div>
+
+      <div class="contact__github reveal reveal-d2">
+        <div class="contact__github-inner">
+          <div class="contact__github-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </div>
+          <div class="contact__github-text">
+            Curious about what I'm building?<br>
+            Explore my projects and learning journey on <a href="https://github.com/vraj3125" target="_blank">GitHub</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__copy">
+          &copy; 2026 Vraj Prajapati. All rights reserved.
+        </div>
+        <div class="footer__links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/particles.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
