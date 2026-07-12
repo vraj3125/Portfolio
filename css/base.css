@@ -100,6 +100,17 @@ p { color: var(--text-secondary); line-height: var(--lh-relaxed); }
   transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
 }
 .reveal.active { opacity: 1; transform: translateY(0); }
+
+/* Directional reveal variants */
+.reveal-up    { transform: translateY(40px); }
+.reveal-left  { transform: translateX(-45px); }
+.reveal-right { transform: translateX(45px); }
+.reveal-scale { transform: scale(0.94); }
+.reveal-up.active,
+.reveal-left.active,
+.reveal-right.active,
+.reveal-scale.active { transform: none; }
+
 .reveal-d1 { transition-delay: 80ms; }
 .reveal-d2 { transition-delay: 160ms; }
 .reveal-d3 { transition-delay: 240ms; }

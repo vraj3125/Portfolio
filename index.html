@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/sections.css" />
   <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/enhance.css" />
 </head>
 <body>
 
@@ -27,11 +28,32 @@
     </div>
   </div>
 
+  <!-- Ambient Background Effects -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--1"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
   <!-- Mouse Glow -->
   <div class="mouse-glow" id="mouseGlow"></div>
 
   <!-- Particle Canvas -->
   <canvas id="particles-canvas"></canvas>
+
+  <!-- Snow / Floating Dots -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Noise Overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
 
   <!-- Contact Modal -->
   <div class="contact-modal" id="contactModal">
@@ -61,7 +83,6 @@
         <a href="#profiles" class="navbar__link">Profiles</a>
         <a href="#contact" class="navbar__link">Contact</a>
       </div>
-      <a href="resume.html" class="btn btn-primary navbar__cta">Resume</a>
       <div class="navbar__toggle" id="navToggle">
         <span></span><span></span><span></span>
       </div>
@@ -79,14 +100,11 @@
     <a href="#achievements">Achievements</a>
     <a href="#profiles">Profiles</a>
     <a href="#contact">Contact</a>
-    <a href="resume.html" class="btn btn-primary" style="margin-top:1rem;">Resume</a>
+    <a href="https://drive.google.com/drive/folders/1buglaZ0u4cnSU7bGVsRvC2H8Oz6pU6s_?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:1rem;">Resume</a>
   </div>
 
   <!-- ═══════════ HERO ═══════════ -->
   <section class="hero" id="home">
-    <div class="hero__bg">
-      <img src="assets/hero-bg.png" alt="Abstract gradient background" />
-    </div>
     <div class="container">
       <div class="hero__inner">
         <div class="hero__content reveal">
@@ -100,24 +118,14 @@
           </p>
           <div class="hero__buttons">
             <a href="#projects" class="btn btn-primary">Explore My Work</a>
-            <a href="resume.html" class="btn btn-secondary">View Resume</a>
+            <a href="https://drive.google.com/drive/folders/1buglaZ0u4cnSU7bGVsRvC2H8Oz6pU6s_?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Resume</a>
           </div>
         </div>
         <div class="hero__info-card-wrap reveal reveal-d2">
           <div class="hero__photo-glow hero__photo-glow--1"></div>
           <div class="hero__photo-glow hero__photo-glow--2"></div>
-          <div class="glass-card hero__info-card">
-            <h4 class="info-card__title">Current Focus</h4>
-            <p class="info-card__text">Artificial Intelligence<br>Machine Learning<br>Software Engineering</p>
-            
-            <hr class="info-card__divider">
-            
-            <h4 class="info-card__title">Building</h4>
-            <p class="info-card__text">Real-world AI Applications<br>Backend Systems<br>Scalable Software</p>
-            
-            <hr class="info-card__divider">
-            
-            <p class="info-card__highlight">Always Learning.<br>Always Improving.</p>
+          <div class="hero__portrait" id="heroPortrait">
+            <img src="assets/portrait.png" alt="Vraj Prajapati — watercolor portrait" />
           </div>
         </div>
       </div>
@@ -131,21 +139,24 @@
         <span class="section__label">My Journey</span>
         <h2 class="section__title">The Story So Far</h2>
       </div>
-      <div class="story__content reveal reveal-d1">
-        <div style="margin-top: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6);">
-          <div>
-            <h3 style="font-size: var(--fs-h4); font-weight: var(--fw-bold); margin-bottom: 4px;">Institute of Technology Nirma University</h3>
-            <p style="color: var(--text-secondary); font-size: var(--fs-body); margin-bottom: 2px;">M.Tech in Computer Science and Engineering (2025 to 2027)</p>
-            <p style="color: var(--text-tertiary); font-size: var(--fs-small); font-style: italic;">Currently pursuing my M.Tech</p>
-          </div>
-          <div>
-            <h3 style="font-size: var(--fs-h4); font-weight: var(--fw-bold); margin-bottom: 4px;">Birla Vishvakarma Mahavidyalaya Engineering College</h3>
-            <p style="color: var(--text-secondary); font-size: var(--fs-body);">B.Tech in Computer Engineering (2021 to 2025)</p>
-          </div>
+      <div class="edu-grid">
+        <div class="edu-card reveal reveal-d1">
+          <div class="edu-card__badge">🎓</div>
+          <span class="edu-card__period">2025 — 2027</span>
+          <h3 class="edu-card__title">Institute of Technology, Nirma University</h3>
+          <p class="edu-card__degree">M.Tech in Computer Science &amp; Engineering</p>
+          <span class="edu-card__status edu-card__status--current">Currently pursuing</span>
+        </div>
+        <div class="edu-card reveal reveal-d2">
+          <div class="edu-card__badge">🎓</div>
+          <span class="edu-card__period">2021 — 2025</span>
+          <h3 class="edu-card__title">Birla Vishvakarma Mahavidyalaya Engineering College</h3>
+          <p class="edu-card__degree">B.Tech in Computer Engineering</p>
+          <span class="edu-card__status">Completed</span>
         </div>
       </div>
 
-      <div class="career-card reveal reveal-d2" style="margin-top: var(--space-12);" onclick="document.getElementById('experience').scrollIntoView({behavior: 'smooth'})">
+      <div class="career-card reveal reveal-d3" style="margin-top: var(--space-8);" onclick="document.getElementById('experience').scrollIntoView({behavior: 'smooth'})">
         <h3 class="career-card__title">Career Profile</h3>
         <p class="career-card__desc">Learn more about my education, experience, projects, technical journey, and career aspirations.</p>
         <div class="career-card__arrow">→ View Detailed Profile</div>
@@ -160,8 +171,16 @@
         <h2 class="section__title">Technical Skills</h2>
         <p class="section__subtitle" style="margin-top: var(--space-2);">Technologies and tools I work with.</p>
       </div>
-      <div class="skills__grid" id="skillsGrid">
-        <!-- Rendered by JS -->
+      <div class="skills__layout">
+        <div class="skills__grid" id="skillsGrid">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="skills__globe-col reveal reveal-d2">
+          <div class="tech-globe" id="techGlobe" aria-hidden="true">
+            <canvas id="globe-canvas"></canvas>
+          </div>
+          <p class="skills__globe-caption">Technologies I build across</p>
+        </div>
       </div>
     </div>
   </section>
@@ -185,70 +204,30 @@
         <span class="section__label">Experience</span>
         <h2 class="section__title">Professional Experience</h2>
       </div>
-      <div class="experience__container reveal reveal-d1">
-        <div class="timeline">
-          <!-- Internship 1 -->
-          <div class="timeline__item">
-            <div class="timeline__dot"></div>
-            <div class="timeline__content">
-              <div class="timeline__date">Dec 2024 - Apr 2025 · 5 mos</div>
-              <h3 style="font-size:var(--fs-h4); margin:var(--space-2) 0;">Software Development Intern</h3>
-              <p style="color:var(--text-secondary); font-weight:500; margin-bottom:var(--space-3);">Dhavat Infotech Private Limited · Anand, Gujarat, India (On-site)</p>
-              <ul style="font-size:var(--fs-small); color:var(--text-tertiary); line-height: var(--lh-relaxed); margin-bottom: var(--space-4); padding-left: 20px; list-style-type: disc;">
-                <li>Contributed to the development of a Vehicle Services & Maintenance Portal using ASP.NET MVC, C#, Entity Framework, and SQL Server.</li>
-                <li>Developed and enhanced customer, service provider, and admin modules following the MVC architecture pattern.</li>
-                <li>Implemented CRUD operations, database relationships, and data management functionalities.</li>
-                <li>Built responsive user interfaces using Bootstrap, HTML5, CSS3, JavaScript, and jQuery.</li>
-                <li>Worked on vehicle management, service booking, notification, feedback, and service history modules.</li>
-                <li>Participated in debugging, testing, database migrations, and feature enhancements for live client requirements.</li>
-                <li>Collaborated with senior developers to improve application performance, usability, and maintainability.</li>
-              </ul>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                <span class="project-card__chip">C#</span><span class="project-card__chip">ASP.NET MVC</span><span class="project-card__chip">HTML5</span><span class="project-card__chip">CSS</span><span class="project-card__chip">Entity Framework</span><span class="project-card__chip">SQL Server</span><span class="project-card__chip">Bootstrap</span><span class="project-card__chip">JavaScript</span><span class="project-card__chip">jQuery</span>
-              </div>
+      <div class="exp-card reveal">
+        <div class="exp-card__glow"></div>
+        <div class="exp-card__top">
+          <div class="exp-card__logo">💼</div>
+          <div class="exp-card__head">
+            <div class="exp-card__meta">
+              <span class="exp-card__period">Dec 2024 — Apr 2025 · 5 mos</span>
             </div>
+            <h3 class="exp-card__role">Software Development Intern</h3>
+            <p class="exp-card__company">Dhavat Infotech Private Limited</p>
+            <p class="exp-card__loc">Anand, Gujarat, India · On-site</p>
           </div>
-          
-          <!-- Internship 2 -->
-          <div class="timeline__item">
-            <div class="timeline__dot"></div>
-            <div class="timeline__content">
-              <div class="timeline__date">Jun 2024 - Jul 2024 · 2 mos</div>
-              <h3 style="font-size:var(--fs-h4); margin:var(--space-2) 0;">Web Development Intern</h3>
-              <p style="color:var(--text-secondary); font-weight:500; margin-bottom:var(--space-3);">InnoBrain Technologies · Anand, Gujarat, India (On-site)</p>
-              <ul style="font-size:var(--fs-small); color:var(--text-tertiary); line-height: var(--lh-relaxed); margin-bottom: var(--space-4); padding-left: 20px; list-style-type: disc;">
-                <li>Built multiple React.js applications including Weather App, To-Do Manager, and Currency Converter.</li>
-                <li>Integrated third-party REST APIs for dynamic data retrieval and real-time updates.</li>
-                <li>Utilized React Hooks (useState, useEffect) for state and lifecycle management.</li>
-                <li>Developed responsive and reusable UI components following modern frontend practices.</li>
-                <li>Enhanced debugging and application performance through code optimization techniques.</li>
-              </ul>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                <span class="project-card__chip">React.js</span><span class="project-card__chip">REST APIs</span><span class="project-card__chip">Git</span><span class="project-card__chip">GitHub</span><span class="project-card__chip">Material-UI</span><span class="project-card__chip">React Hooks</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Internship 3 -->
-          <div class="timeline__item">
-            <div class="timeline__dot"></div>
-            <div class="timeline__content">
-              <div class="timeline__date">May 2023 · 1 mo</div>
-              <h3 style="font-size:var(--fs-h4); margin:var(--space-2) 0;">Summer Intern</h3>
-              <p style="color:var(--text-secondary); font-weight:500; margin-bottom:var(--space-3);">TechnoGuide Infosoft Pvt. Ltd. · Anand, Gujarat, India (On-site)</p>
-              <ul style="font-size:var(--fs-small); color:var(--text-tertiary); line-height: var(--lh-relaxed); margin-bottom: var(--space-4); padding-left: 20px; list-style-type: disc;">
-                <li>Developed a full-stack E-commerce web application using PHP, MySQL, HTML5, CSS3, JavaScript, and Bootstrap.</li>
-                <li>Designed and implemented user authentication, product catalog management, shopping cart, and order processing functionalities.</li>
-                <li>Built responsive user interfaces using Bootstrap to ensure cross-device compatibility.</li>
-                <li>Designed and managed relational databases using MySQL and PhpMyAdmin.</li>
-                <li>Implemented CRUD operations and backend business logic using PHP.</li>
-                <li>Collaborated on daily development tasks, debugging, testing, and feature enhancements.</li>
-              </ul>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                <span class="project-card__chip">PHP</span><span class="project-card__chip">MySQL</span><span class="project-card__chip">Bootstrap</span><span class="project-card__chip">PhpMyAdmin</span><span class="project-card__chip">JavaScript</span><span class="project-card__chip">HTML5</span><span class="project-card__chip">CSS</span>
-              </div>
-            </div>
-          </div>
+        </div>
+        <ul class="exp-card__list">
+          <li>Contributed to the development of a Vehicle Services &amp; Maintenance Portal using ASP.NET MVC, C#, Entity Framework, and SQL Server.</li>
+          <li>Developed and enhanced customer, service provider, and admin modules following the MVC architecture pattern.</li>
+          <li>Implemented CRUD operations, database relationships, and data management functionalities.</li>
+          <li>Built responsive user interfaces using Bootstrap, HTML5, CSS3, JavaScript, and jQuery.</li>
+          <li>Worked on vehicle management, service booking, notification, feedback, and service history modules.</li>
+          <li>Participated in debugging, testing, database migrations, and feature enhancements for live client requirements.</li>
+          <li>Collaborated with senior developers to improve application performance, usability, and maintainability.</li>
+        </ul>
+        <div class="exp-card__tech">
+          <span class="exp-card__chip">C#</span><span class="exp-card__chip">ASP.NET MVC</span><span class="exp-card__chip">Entity Framework</span><span class="exp-card__chip">SQL Server</span><span class="exp-card__chip">Bootstrap</span><span class="exp-card__chip">HTML5</span><span class="exp-card__chip">CSS</span><span class="exp-card__chip">JavaScript</span><span class="exp-card__chip">jQuery</span>
         </div>
       </div>
     </div>
@@ -262,20 +241,84 @@
         <h2 class="section__title">Beyond Technology</h2>
         <p class="section__subtitle">A glimpse into my life outside of coding and technology.</p>
       </div>
-      <div class="beyond__grid" id="beyondGrid" style="margin-bottom: var(--space-8);">
-        <!-- Rendered by JS -->
+      <div class="beyond__grid" id="beyondGrid">
+        <!-- Photography -->
+        <article class="beyond-card beyond-card--photo reveal reveal-up">
+          <div class="beyond-card__inner">
+            <div class="beyond-card__bg"></div>
+            <div class="beyond-card__content">
+              <div class="beyond-card__icon">📷</div>
+              <span class="beyond-card__tag">Creative</span>
+              <h3 class="beyond-card__title">Photography</h3>
+              <p class="beyond-card__desc">Capturing stories and preserving memorable moments through the lens.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Travelling -->
+        <article class="beyond-card beyond-card--travel reveal reveal-left">
+          <div class="beyond-card__inner">
+            <div class="beyond-card__bg"></div>
+            <svg class="beyond-card__arc" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 18 128 Q 150 6 292 74" fill="none" stroke="rgba(0,217,255,0.4)" stroke-width="1.4" stroke-dasharray="4 6" />
+            </svg>
+            <span class="beyond-card__plane">✈️</span>
+            <div class="beyond-card__content">
+              <div class="beyond-card__icon">🧭</div>
+              <span class="beyond-card__tag">Explore</span>
+              <h3 class="beyond-card__title">Travelling</h3>
+              <p class="beyond-card__desc">Exploring new places, cultures, and perspectives.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Reading -->
+        <article class="beyond-card beyond-card--reading reveal reveal-right">
+          <div class="beyond-card__inner">
+            <div class="beyond-card__bg"></div>
+            <div class="beyond-card__content">
+              <div class="beyond-card__icon">📚</div>
+              <span class="beyond-card__tag">Learn</span>
+              <h3 class="beyond-card__title">Reading</h3>
+              <p class="beyond-card__desc">Books on technology, leadership, productivity, and growth.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cricket -->
+        <article class="beyond-card beyond-card--cricket reveal reveal-scale">
+          <div class="beyond-card__inner">
+            <div class="beyond-card__bg"></div>
+            <span class="beyond-card__ball">🏏</span>
+            <div class="beyond-card__content">
+              <div class="beyond-card__icon">🏏</div>
+              <span class="beyond-card__tag">Play</span>
+              <h3 class="beyond-card__title">Cricket</h3>
+              <p class="beyond-card__desc">A game that teaches teamwork, patience, consistency, and discipline.</p>
+            </div>
+          </div>
+        </article>
       </div>
-      
-      <!-- Volunteering Section -->
-      <div class="reveal reveal-d1">
-        <h3 style="font-family: var(--font-heading); font-size: var(--fs-h3); margin-bottom: var(--space-4);">Volunteering</h3>
-        <div class="beyond-card" style="display: flex; gap: var(--space-6); align-items: flex-start;">
-          <img src="assets/BAPS.jpg" alt="BAPS Logo" style="width: 80px; height: auto;" />
-          <div>
-            <h4 style="font-size: var(--fs-body-lg); font-weight: var(--fw-bold); margin-bottom: var(--space-2);">BAPS Swaminarayan Sanstha</h4>
-            <p style="font-size: var(--fs-small); color: var(--text-tertiary); line-height: var(--lh-relaxed);">
-              Volunteer at BAPS Swaminarayan Sanstha. Learning selfless service, teamwork, responsibility, discipline, and community contribution.
-            </p>
+
+      <!-- Community & Service -->
+      <h3 class="beyond__subheading reveal">Community &amp; Service</h3>
+      <div class="volunteer" id="volunteer">
+        <div class="volunteer__logo">
+          <img src="assets/BAPS.jpg" alt="BAPS Swaminarayan Sanstha logo" />
+        </div>
+        <div class="volunteer__connector"></div>
+        <div class="volunteer__content">
+          <span class="volunteer__tag">Volunteering</span>
+          <h3 class="volunteer__title">BAPS Swaminarayan Sanstha</h3>
+          <p class="volunteer__desc">Volunteer at BAPS Swaminarayan Sanstha. Learning selfless service, teamwork, responsibility, discipline, and community contribution.</p>
+          <div class="volunteer__badges">
+            <span class="vbadge">Leadership</span>
+            <span class="vbadge">Teamwork</span>
+            <span class="vbadge">Discipline</span>
+            <span class="vbadge">Responsibility</span>
+            <span class="vbadge">Community Service</span>
+            <span class="vbadge">Social Impact</span>
+            <span class="vbadge">Communication</span>
           </div>
         </div>
       </div>
@@ -396,7 +439,10 @@
 
   <!-- JS -->
   <script src="js/particles.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/globe.js"></script>
   <script src="js/animations.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/enhance.js"></script>
 </body>
 </html>

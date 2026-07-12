@@ -1,0 +1,181 @@
+/* ═══════════════════════════════════════════════════════════
+   ENHANCE — Premium ambient effects & micro-interactions
+   Aurora · Grid · Noise · Custom cursor · Spotlight · Tilt
+   Layered on top of the base design system. Non-destructive.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Aurora background blobs ── */
+.aurora {
+  position: fixed;
+  inset: -20vmax;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  filter: blur(60px);
+}
+.aurora__blob {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  opacity: 0.35;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.aurora__blob--1 {
+  top: 2%; left: 8%;
+  background: radial-gradient(circle at 30% 30%, rgba(124,92,255,0.55), transparent 60%);
+  animation: aurora-drift-1 26s ease-in-out infinite;
+}
+.aurora__blob--2 {
+  top: 30%; right: 4%;
+  background: radial-gradient(circle at 60% 40%, rgba(0,217,255,0.42), transparent 60%);
+  animation: aurora-drift-2 32s ease-in-out infinite;
+}
+.aurora__blob--3 {
+  bottom: 4%; left: 32%;
+  background: radial-gradient(circle at 50% 50%, rgba(78,168,255,0.4), transparent 62%);
+  animation: aurora-drift-3 38s ease-in-out infinite;
+}
+@keyframes aurora-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(6vw, 5vh, 0) scale(1.15); }
+}
+@keyframes aurora-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
+  50%      { transform: translate3d(-7vw, 4vh, 0) scale(0.9); }
+}
+@keyframes aurora-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.95); }
+  50%      { transform: translate3d(4vw, -6vh, 0) scale(1.2); }
+}
+
+/* ── Subtle animated grid ── */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 75%);
+  animation: grid-pan 40s linear infinite;
+}
+@keyframes grid-pan {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 64px 64px, 64px 64px; }
+}
+
+/* ── Fine noise overlay ── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Scroll progress bar ── */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 250;
+  background: var(--gradient-accent);
+  box-shadow: 0 0 12px rgba(124,92,255,0.6);
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+/* ── Navbar hide-on-scroll ── */
+.navbar--hidden { transform: translateY(-120%); }
+
+/* ── Custom cursor ── */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.cursor-dot {
+  width: 7px; height: 7px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(0,217,255,0.9);
+}
+.cursor-ring {
+  width: 34px; height: 34px;
+  border: 1.5px solid rgba(124,92,255,0.7);
+  transition: width 0.25s var(--ease-out),
+              height 0.25s var(--ease-out),
+              border-color 0.25s var(--ease-out),
+              background 0.25s var(--ease-out),
+              opacity 0.3s ease;
+}
+.cursor-ring.is-hovering {
+  width: 56px; height: 56px;
+  border-color: rgba(0,217,255,0.9);
+  background: rgba(124,92,255,0.1);
+}
+.cursor-active .cursor-dot,
+.cursor-active .cursor-ring { opacity: 1; }
+/* Hide native cursor only when the custom one is active */
+.cursor-active,
+.cursor-active a,
+.cursor-active button,
+.cursor-active .btn { cursor: none; }
+
+/* ── Project card: mouse-follow spotlight ── */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(124,92,255,0.16),
+    transparent 62%
+  );
+  z-index: 3;
+}
+.project-card:hover::after { opacity: 1; }
+.project-card__body {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Reduced motion: strip ambient movement ── */
+@media (prefers-reduced-motion: reduce) {
+  .aurora__blob,
+  .grid-overlay { animation: none !important; }
+  .cursor-dot,
+  .cursor-ring { display: none !important; }
+  .project-card__body { transition: none; }
+}
+
+/* ── Touch / coarse pointers: no custom cursor ── */
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring { display: none !important; }
+}
+
+/* ── Mobile: lighten expensive GPU work ── */
+@media (max-width: 768px) {
+  .aurora { filter: blur(40px); }
+  .aurora__blob { opacity: 0.28; }
+  .aurora__blob--3 { display: none; }
+  .grid-overlay { animation: none; opacity: 0.6; }
+  .noise-overlay { display: none; }
+}

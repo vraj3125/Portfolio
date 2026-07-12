@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Render Dynamic Sections ──
   if (typeof renderSkills === 'function') renderSkills();
   if (typeof renderProjects === 'function') renderProjects();
-  if (typeof renderBeyond === 'function') renderBeyond();
   if (typeof renderProfiles === 'function') renderProfiles();
   if (typeof initScrollReveal === 'function') initScrollReveal();
 

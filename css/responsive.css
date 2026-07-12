@@ -10,10 +10,26 @@
   }
   .hero__desc { margin: 0 auto var(--space-8); }
   .hero__buttons { justify-content: center; }
-  .hero__photo-wrap { order: -1; }
-  .hero__photo { width: 280px; height: 350px; }
+  .hero__info-card-wrap { order: -1; }
+  .hero__portrait { max-width: 320px; }
+
+  .edu-grid { grid-template-columns: 1fr; }
+
+  .skills__layout { grid-template-columns: 1fr; gap: var(--space-8); }
+  .skills__globe-col { position: static; order: -1; margin-bottom: var(--space-6); }
 
   .projects__grid { grid-template-columns: 1fr; }
+
+  .beyond__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 190px; }
+  .beyond-card--photo,
+  .beyond-card--travel,
+  .beyond-card--reading,
+  .beyond-card--cricket { grid-column: auto; grid-row: auto; }
+  .volunteer { grid-template-columns: 1fr; gap: var(--space-6); text-align: center; }
+  .volunteer__logo { margin: 0 auto; }
+  .volunteer__connector { display: none; }
+  .volunteer__badges { justify-content: center; }
+
   .values__grid { grid-template-columns: 1fr 1fr; }
   .values__extra { grid-template-columns: 1fr; }
   .profiles__grid { grid-template-columns: 1fr; }
@@ -27,6 +43,8 @@
   .section { padding: var(--space-16) 0; }
 
   .skills__grid { grid-template-columns: 1fr; }
+  .skills__globe-col .tech-globe { max-width: 300px; height: 300px; }
+  .tech-globe__label { font-size: 11px; padding: 2px 9px; }
   .beyond__grid { grid-template-columns: 1fr; }
   .story__timeline { flex-direction: column; }
   .values__grid { grid-template-columns: 1fr; }
@@ -38,7 +56,7 @@
   .container { padding: 0 var(--space-4); }
   .section { padding: var(--space-12) 0; }
 
-  .hero__photo { width: 240px; height: 300px; }
+  .hero__portrait { max-width: 260px; }
   .hero__buttons { flex-direction: column; align-items: center; }
   .hero__buttons .btn { width: 100%; max-width: 260px; }
 
